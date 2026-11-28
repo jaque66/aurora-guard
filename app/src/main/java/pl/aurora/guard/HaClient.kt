@@ -170,9 +170,9 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
             prefs.kidMsgEntity -> {
                 val ts = st.substringBefore("|"); val txt = st.substringAfter("|", "").trim()
                 val age = System.currentTimeMillis() / 1000 - (ts.toLongOrNull() ?: 0L)
-                val show = txt.isNotBlank() && ts != prefs.lastMsgStamp && age in 0..900
+                val show = txt.isNotBlank() && ts != prefs.lastMsgStamp && age in -300..900
                 AppLog.i(ctx, "ha", "wiadomosc od rodzica: wiek ${age}s, \"${txt.take(40)}\" -> " + (if (show) "pokazuje" else if (txt.isBlank()) "pusta" else if (ts == prefs.lastMsgStamp) "juz pokazana" else "za stara/zegar (wiek ${age}s)"))
-                if (txt.isNotBlank() && ts != prefs.lastMsgStamp) { prefs.lastMsgStamp = ts; if (age in 0..900) Notifier.parentMessage(ctx, txt) }
+                if (txt.isNotBlank() && ts != prefs.lastMsgStamp) { prefs.lastMsgStamp = ts; if (age in -300..900) Notifier.parentMessage(ctx, txt) }
             }
             prefs.setMsgEntity -> prefs.message = st
             prefs.setFullMsgEntity -> prefs.fullMessage = st
@@ -263,13 +263,13 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
         if (prefs.webhook.isNotBlank()) {
             hook(JSONObject().put("type", "status").put("state", if (acc) "ok" else "brak_dostepnosci").put("accessibility", acc).put("locked", prefs.locked).put("full_locked", prefs.fullLocked)
                 .put("blocked_count", prefs.blocked.size).put("device_owner", Policy.isDeviceOwner(ctx)).put("battery", bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY))
-                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.3").put("sleep_until", sleepUntil))
+                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.4").put("sleep_until", sleepUntil))
             return
         }
         post("/api/states/sensor.aurora_guard_${prefs.deviceId}_status", JSONObject().put("state", if (acc) "ok" else "brak_dostepnosci")
             .put("attributes", JSONObject().put("accessibility", acc).put("locked", prefs.locked).put("full_locked", prefs.fullLocked).put("blocked_count", prefs.blocked.size)
                 .put("device_owner", Policy.isDeviceOwner(ctx)).put("battery", bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY))
-                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.3").put("sleep_until", sleepUntil)
+                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.4").put("sleep_until", sleepUntil)
                 .put("friendly_name", "Aurora Guard – status (${prefs.deviceId})").put("icon", "mdi:shield-lock-outline")))
     }
 }

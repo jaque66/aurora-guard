@@ -2,6 +2,16 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.7.4 – 2026-11-28
+
+**PL**
+- Odpowiedź rodzica na prośbę o czas pokazuje się **z treścią** (np. „Rodzic odrzucił Twoją prośbę…”): wiadomość nie jest już odrzucana, gdy zegar telefonu różni się od zegara Home Assistanta o kilka sekund.
+- Po ponowieniu prośby poprzednia odpowiedź znika, więc kolejna odpowiedź jest znów widoczna.
+
+**EN**
+- The parent's answer to a request for time now shows **with its text** (e.g. “Your parent declined…”): the message is no longer dropped when the phone clock differs from Home Assistant's by a few seconds.
+- After asking again the previous answer is cleared, so the next answer shows up.
+
 ## 2.7.3 – 2026-11-28
 
 **PL**

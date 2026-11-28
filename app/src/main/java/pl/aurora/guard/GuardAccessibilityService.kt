@@ -133,7 +133,7 @@ class GuardAccessibilityService : AccessibilityService() {
         btn = Ui.secondary(this, "Poproś o więcej czasu") {
             val b = btn ?: return@secondary
             if (System.currentTimeMillis() - prefs.lastReq < 180_000L) { b.text = "Prośba już wysłana"; return@secondary }
-            prefs.lastReq = System.currentTimeMillis(); b.text = "Wysyłam…"
+            prefs.lastReq = System.currentTimeMillis(); b.text = "Wysyłam…"; reqInfo?.let { it.text = ""; it.visibility = View.GONE }   // nowa prosba = czysta odpowiedz
             Hook.request(this, name, pkg, reason) { ok -> b.post { b.text = if (ok) "Wysłano prośbę ✔" else "Nie udało się wysłać" } }
         }
         col.addView(btn, LinearLayout.LayoutParams((220 * d).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (14 * d).toInt() })
