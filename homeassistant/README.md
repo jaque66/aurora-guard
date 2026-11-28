@@ -1,3 +1,5 @@
+**Szybciej / Faster:** Aurora Manager 3.6.0+ ma zakładkę „Urządzenia Guard” z kreatorem, który tworzy to wszystko (pomocniki, listy, szablony, automatyzacje) automatycznie i pokazuje dane do wpisania w aplikacji. / Aurora Manager 3.6.0+ has a “Guard devices” tab with a wizard that creates all of this automatically and shows the data to enter in the app.
+
 # Konfiguracja po stronie Home Assistanta / Home Assistant side
 
 **PL**
