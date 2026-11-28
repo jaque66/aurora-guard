@@ -156,6 +156,25 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putBoolean("permUsageOk", v).apply()
     val bonusEntity: String get() = "input_number.guard_bonus_$deviceId"
     val kidMsgEntity: String get() = "input_text.guard_wiadomosc_$deviceId"
+    val adblockEntity: String get() = "input_boolean.guard_reklamy_$deviceId"   /* blokada reklam (Prywatny DNS) wlaczana z HA */
+    var adblockOn: Boolean
+        get() = p.getBoolean("adblockOn", false)
+        set(v) = p.edit().putBoolean("adblockOn", v).apply()
+    var dnsHost: String
+        get() = p.getString("dnsHost", "") ?: ""
+        set(v) = p.edit().putString("dnsHost", v.trim()).apply()
+    var dnsApplied: Boolean
+        get() = p.getBoolean("dnsApplied", false)
+        set(v) = p.edit().putBoolean("dnsApplied", v).apply()
+    var dnsPrevMode: String
+        get() = p.getString("dnsPrevMode", "") ?: ""
+        set(v) = p.edit().putString("dnsPrevMode", v).apply()
+    var dnsPrevSpec: String
+        get() = p.getString("dnsPrevSpec", "") ?: ""
+        set(v) = p.edit().putString("dnsPrevSpec", v).apply()
+    var lastDnsTamper: Long
+        get() = p.getLong("lastDnsTamper", 0L)
+        set(v) = p.edit().putLong("lastDnsTamper", v).apply()
     val unlockEntity: String get() = "input_text.guard_odblokuj_$deviceId"   /* czasowe odblokowania aplikacji: "pakiet|koniec_epoch;..." */
     var unlocks: Set<String>
         get() = p.getStringSet("unlocks", emptySet()) ?: emptySet()

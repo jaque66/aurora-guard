@@ -29,6 +29,7 @@ Opcjonalnie automatyzacja trybu auto: blokada włączona, dopóki zadania dzieck
 | `input_number.guard_bonus_<id>` | bonusowe minuty na dziś (dodawane do wszystkich limitów; zerowane o północy) |
 | `input_text.guard_prosba_<id>` | ostatnia prośba dziecka o czas (`czas|aplikacja|pakiet|powód`) |
 | `input_text.guard_odblokuj_<id>` | czasowe odblokowania ręcznie zablokowanych aplikacji: `pakiet|koniec_epoch;…` (max 255 znaków); zapisuje je automatyzacja odpowiedzi na prośbę (przyciski „Odblokuj 15/30 min”) albo Pulse |
+| `input_boolean.guard_reklamy_<id>` | blokada reklam przez Prywatny DNS telefonu (wymaga uprawnienia `WRITE_SECURE_SETTINGS` nadanego przez adb) |
 | `input_text.guard_wiadomosc_<id>` | wiadomość na ekran telefonu (`czas_unix|tekst`) |
 | `input_button.guard_dzwon_<id>` | „Znajdź telefon” – głośny alarm |
 | `schedule.guard_noc_<id>`, `schedule.guard_lekcje_<id>`, `input_boolean.guard_harmonogram_<id>` | cisza nocna (blokada całego telefonu) i czas lekcji (blokada aplikacji) |

@@ -2,6 +2,18 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.9.0 – 2026-11-28
+
+**PL**
+- **Blokada reklam** przez Prywatny DNS Androida (adres serwera, np. `xxxxxx.dns.nextdns.io`, wpisujesz w Ustawieniach → Połączenie; brak wartości domyślnej). Włączana z HA przełącznikiem `input_boolean.guard_reklamy_<id>` (w Pulse: „Blokada reklam (DNS)” w ustawieniach aplikacji dziecka); wyłączona domyślnie. Po wyłączeniu przywraca poprzednie ustawienie DNS. Gdy dziecko zmieni Prywatny DNS, aplikacja przywraca blokadę i wysyła ostrzeżenie do rodzica.
+- Wymaga jednorazowo (komputer): `adb shell pm grant pl.aurora.guard android.permission.WRITE_SECURE_SETTINGS` – to samo uprawnienie pozwala aplikacji samej włączyć usługę dostępności po aktualizacji. Uprawnienie jest teraz zadeklarowane w aplikacji (wcześniej polecenie `pm grant` nie mogło zadziałać).
+- Ekran główny: wiersz „Blokada reklam (Prywatny DNS)” w uprawnieniach.
+
+**EN**
+- **Ad blocking** through Android's Private DNS (enter the server address, e.g. `xxxxxx.dns.nextdns.io`, in Settings → Connection; there is no default). Switched on from HA with `input_boolean.guard_reklamy_<id>` (in Pulse: “Ad blocking (DNS)” in the child's app settings); off by default. Switching off restores the previous DNS setting. If the child changes Private DNS the app restores the block and warns the parent.
+- Needs once (computer): `adb shell pm grant pl.aurora.guard android.permission.WRITE_SECURE_SETTINGS` – the same permission lets the app re-enable the accessibility service after an update. The permission is now declared in the app (before, `pm grant` could not work).
+- Main screen: an “Ad blocking (Private DNS)” row in the permissions list.
+
 ## 2.8.0 – 2026-11-28
 
 **PL**

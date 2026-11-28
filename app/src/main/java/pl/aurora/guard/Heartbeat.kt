@@ -25,6 +25,7 @@ class HeartbeatReceiver : BroadcastReceiver() {
         Heartbeat.schedule(ctx)
         if (Sleep.isNow(prefs)) return
         try { Heal.check(ctx, "heartbeat") } catch (_: Throwable) { }
+        try { DnsBlock.enforce(ctx) } catch (_: Throwable) { }
         val s = GuardService.instance
         if (s == null) { AppLog.w(ctx, "heartbeat", "usluga nie dziala - uruchamiam"); GuardService.start(ctx); return }
         val pr = goAsync()

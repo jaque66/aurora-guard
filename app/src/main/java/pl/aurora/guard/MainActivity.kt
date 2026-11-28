@@ -111,6 +111,13 @@ class MainActivity : Activity() {
         permCard.addView(Ui.statusRow(this, "Dostęp do danych o użyciu aplikacji", if (usage) "włączony (limity czasu i statystyki)" else "dotknij, aby zezwolić – bez tego nie działają limity czasu", usage) { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) })
         permCard.addView(Ui.statusRow(this, "Powiadomienia", if (notif) "włączone" else "dotknij, aby zezwolić", notif) { if (Build.VERSION.SDK_INT >= 33) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) })
         permCard.addView(Ui.statusRow(this, "Bez ograniczeń baterii", if (bat) "włączone" else "dotknij, aby zezwolić (praca w tle)", bat) { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) })
+        run {
+            val cw = DnsBlock.canWrite(this)
+            if (prefs.adblockOn || !cw) permCard.addView(Ui.statusRow(this, "Blokada reklam (Prywatny DNS)",
+                if (prefs.adblockOn) (if (!cw) "brak uprawnienia – na komputerze: ${DnsBlock.ADB}" else if (prefs.dnsHost.isBlank()) "wpisz adres serwera DNS w Ustawieniach (np. xxxxxx.dns.nextdns.io)" else if (DnsBlock.active(this)) "włączona: ${prefs.dnsHost}" else "włączana…")
+                else "opcjonalne – do blokady reklam i samonaprawy usługi dostępności nadaj uprawnienie: ${DnsBlock.ADB}",
+                if (prefs.adblockOn) (if (cw && DnsBlock.active(this)) true else if (!cw || prefs.dnsHost.isBlank()) false else null) else null))
+        }
     }
 
     override fun onResume() {
@@ -121,4 +128,4 @@ class MainActivity : Activity() {
     }
 }
 
-object BuildConfigVersion { const val NAME = "2.8.0" }
+object BuildConfigVersion { const val NAME = "2.9.0" }

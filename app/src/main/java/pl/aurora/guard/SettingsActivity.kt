@@ -126,6 +126,7 @@ class SettingsActivity : Activity() {
         field(form, "ssid", "Nazwa domowego Wi-Fi (SSID) – puste = sprawdzanie dostępności adresu wewnętrznego", prefs.homeSsid)
         field(form, "token", "Token dostępu (Profil → Zabezpieczenia → Długoterminowe tokeny)", prefs.token, secret = true)
         field(form, "device", "Identyfikator telefonu (np. dziecko1, dziecko2)", prefs.deviceId)
+        field(form, "dns", "Serwer Prywatnego DNS do blokady reklam, np. xxxxxx.dns.nextdns.io (używany, gdy blokada jest włączona w HA)", prefs.dnsHost)
         val ents = TextView(this).apply { textSize = 11f; setTextColor(Ui.INK2); setPadding(Ui.dp(this@SettingsActivity, 2), Ui.dp(this@SettingsActivity, 6), 0, 0) }
         fun upd(id: String) { val s = Prefs.slug(id); ents.text = "Encje w HA wyliczane z identyfikatora:\ninput_boolean.blokada_telefon_$s\ninput_boolean.blokada_telefon_${s}_caly\ntodo.guard_$s, todo.guard_${s}_dozwolone\nsensor.aurora_guard_${s}_rules" }
         upd(prefs.deviceId)
@@ -184,6 +185,7 @@ class SettingsActivity : Activity() {
     private fun save() {
         prefs.url = fields["url"]!!.text.toString(); prefs.urlInternal = fields["urli"]!!.text.toString(); prefs.homeSsid = fields["ssid"]!!.text.toString(); prefs.token = fields["token"]!!.text.toString(); prefs.deviceId = fields["device"]!!.text.toString(); prefs.webhook = fields["hook"]!!.text.toString()
         // nazwy encji zawsze wynikaja z identyfikatora telefonu - zmiana identyfikatora zmienia je automatycznie (wlasne nadpisania czyscimy)
+        prefs.dnsHost = fields["dns"]!!.text.toString(); if (prefs.adblockOn) Thread { DnsBlock.apply(this, true) }.start()
         prefs.lockEntity = ""; prefs.fullEntity = ""; prefs.todoEntity = ""; prefs.allowTodo = ""; prefs.rulesEntity = ""
         prefs.message = fields["msg"]!!.text.toString(); prefs.fullMessage = fields["fmsg"]!!.text.toString(); prefs.pin = fields["pin"]!!.text.toString()
         if (!prefs.configured) { Toast.makeText(this, "Podaj adres i token", Toast.LENGTH_SHORT).show(); return }
