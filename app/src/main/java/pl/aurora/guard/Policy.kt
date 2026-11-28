@@ -6,7 +6,7 @@ import android.content.Context
 
 /** Egzekwowanie blokady: nakladka z uslugi dostepnosci (zawsze) oraz zawieszanie pakietow, gdy aplikacja jest Device Ownerem. */
 object Policy {
-    fun shouldBlock(prefs: Prefs, pkg: String): Boolean = prefs.locked && pkg in prefs.blocked
+    fun shouldBlock(prefs: Prefs, pkg: String): Boolean = prefs.locked && pkg in prefs.blocked && !prefs.unlockedNow(pkg)   // czasowe odblokowanie od rodzica wygrywa z reczna blokada
 
     /** Limit czasu dla aplikacji (dzienny + bonus od rodzica) wyczerpany? */
     fun limitLeft(ctx: Context, prefs: Prefs, pkg: String): Int? {
@@ -24,7 +24,7 @@ object Policy {
         if (!isDeviceOwner(ctx)) return
         val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
         val admin = ComponentName(ctx, AdminReceiver::class.java)
-        val want: Set<String> = if (prefs.locked) prefs.blocked else emptySet()
+        val want: Set<String> = if (prefs.locked) prefs.blocked.filterNot { prefs.unlockedNow(it) }.toSet() else emptySet()
         val toUnsuspend = prefs.suspended - want
         try {
             if (toUnsuspend.isNotEmpty()) dpm.setPackagesSuspended(admin, toUnsuspend.toTypedArray(), false)

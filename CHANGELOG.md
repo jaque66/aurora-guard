@@ -2,6 +2,20 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.8.0 – 2026-11-28
+
+**PL**
+- **Odblokowanie zablokowanej aplikacji na czas**: prośba o czas dla aplikacji zablokowanej ręcznie przez rodzica ma teraz przyciski „Odblokuj 15 / 30 min” (w powiadomieniu rodzica i w Pulse). Po upływie czasu blokada wraca sama, także gdy aplikacja jest otwarta. Wcześniej „+15 min” działało tylko dla limitów czasu, więc zablokowana aplikacja zostawała zablokowana.
+- Po zamknięciu prośby przez rodzica można od razu wysłać następną (znika 3-minutowa przerwa).
+- Logi: wysyłanie próśb o czas (wysłano z kodem HTTP / wstrzymano / błąd połączenia) i czasowe odblokowania.
+- Wymaga w HA pól `input_text.guard_odblokuj_<id>` oraz zaktualizowanych automatyzacji prośby (patrz katalog `homeassistant/`).
+
+**EN**
+- **Time-limited unlock of a blocked app**: a request for time on an app the parent blocked by hand now offers “Unlock 15 / 30 min” buttons (in the parent's notification and in Pulse). When the time is up the block returns on its own, even while the app is open. Previously “+15 min” only applied to time limits, so a blocked app stayed blocked.
+- After the parent closes a request the child can send the next one at once (the 3-minute pause is cleared).
+- Logs: sending requests for time (sent with HTTP code / held back / connection error) and time-limited unlocks.
+- Needs the HA fields `input_text.guard_odblokuj_<id>` and the updated request automations (see the `homeassistant/` directory).
+
 ## 2.7.5 – 2026-11-28
 
 **PL**

@@ -93,6 +93,20 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private val limitTick = object : Runnable { override fun run() { checkLimit(current) } }
 
+    /** Czasowe odblokowanie aplikacji od rodzica: po jego wygasnieciu blokada wraca (takze gdy aplikacja jest akurat otwarta). */
+    private val recheckH = android.os.Handler(android.os.Looper.getMainLooper())
+    private val recheckTick = Runnable {
+        val prefs = Prefs(this)
+        Policy.apply(this)
+        if (Policy.shouldBlock(prefs, current)) { performGlobalAction(GLOBAL_ACTION_HOME); showOverlay(prefs.message, current, "blocked") }
+        scheduleRecheck()
+    }
+    fun scheduleRecheck() {
+        recheckH.removeCallbacks(recheckTick)
+        val end = Prefs(this).nextUnlockEnd()
+        if (end > 0) recheckH.postDelayed(recheckTick, (end - System.currentTimeMillis()).coerceAtLeast(500L) + 800L)
+    }
+
     /** Aplikacja z limitem czasu: po wyczerpaniu (limit + bonus od rodzica) blokada; w trakcie sprawdzanie co 20 s. */
     private fun checkLimit(pkg: String) {
         val handler = android.os.Handler(mainLooper); handler.removeCallbacks(limitTick)

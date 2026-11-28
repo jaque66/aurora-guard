@@ -156,6 +156,13 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putBoolean("permUsageOk", v).apply()
     val bonusEntity: String get() = "input_number.guard_bonus_$deviceId"
     val kidMsgEntity: String get() = "input_text.guard_wiadomosc_$deviceId"
+    val unlockEntity: String get() = "input_text.guard_odblokuj_$deviceId"   /* czasowe odblokowania aplikacji: "pakiet|koniec_epoch;..." */
+    var unlocks: Set<String>
+        get() = p.getStringSet("unlocks", emptySet()) ?: emptySet()
+        set(v) = p.edit().putStringSet("unlocks", v).apply()
+    fun unlockedNow(pkg: String): Boolean { val t = System.currentTimeMillis() / 1000; return unlocks.any { val q = it.split("|"); q.size == 2 && q[0] == pkg && (q[1].toLongOrNull() ?: 0L) > t } }
+    /** Najblizszy koniec czasowego odblokowania (ms) albo 0. */
+    fun nextUnlockEnd(): Long { val t = System.currentTimeMillis() / 1000; return unlocks.mapNotNull { it.split("|").getOrNull(1)?.toLongOrNull() }.filter { it > t }.minOrNull()?.times(1000) ?: 0L }
     val reqEntity: String get() = "input_text.guard_prosba_$deviceId"   /* prosba o czas: HA czysci ja po odpowiedzi rodzica */
     val ringEntity: String get() = "input_button.guard_dzwon_$deviceId"
     /** Przycisk w HA (input_button) - jego nacisniecie w Pulse prosi telefon o aktualna pozycje. */
