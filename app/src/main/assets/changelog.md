@@ -2,6 +2,16 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.9.2 – 2026-11-28
+
+**PL**
+- Usunięto blokadę reklam przez Prywatny DNS (dodaną w 2.9.0): na części telefonów (np. Realme/OPPO) system nie pozwala nadać uprawnienia potrzebnego do jej obsługi, więc funkcja nie spełniała swojej roli. Przełącznik w HA i pole serwera DNS w Ustawieniach nie są już potrzebne.
+- Uprawnienie `WRITE_SECURE_SETTINGS` zostaje zadeklarowane – dalej służy do samonaprawy usługi dostępności po aktualizacji (jeśli telefon pozwala je nadać).
+
+**EN**
+- Removed the ad blocking via Private DNS (added in 2.9.0): on some phones (e.g. Realme/OPPO) the system does not allow granting the permission it needs, so the feature did not do its job. The HA switch and the DNS server field in Settings are no longer needed.
+- The `WRITE_SECURE_SETTINGS` permission stays declared – it still serves the self-repair of the accessibility service after an update (where the phone allows granting it).
+
 ## 2.9.0 – 2026-11-28
 
 **PL**
