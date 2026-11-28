@@ -37,7 +37,7 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun hideFull() {
         val v = fullView ?: return
-        fullView = null
+        fullView = null; if (overlay == null) { reqBtn = null; reqInfo = null }
         try { (getSystemService(WINDOW_SERVICE) as WindowManager).removeView(v) } catch (_: Exception) { }
     }
 
@@ -137,6 +137,23 @@ class GuardAccessibilityService : AccessibilityService() {
             Hook.request(this, name, pkg, reason) { ok -> b.post { b.text = if (ok) "Wysłano prośbę ✔" else "Nie udało się wysłać" } }
         }
         col.addView(btn, LinearLayout.LayoutParams((220 * d).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = (14 * d).toInt() })
+        // miejsce na odpowiedz rodzica (np. odmowa) - widoczne takze na pelnoekranowej blokadzie telefonu
+        val info = TextView(this).apply { textSize = 17f; setTextColor(Ui.CYAN); gravity = Gravity.CENTER; visibility = View.GONE; setPadding((20 * d).toInt(), (14 * d).toInt(), (20 * d).toInt(), 0) }
+        col.addView(info)
+        reqBtn = btn; reqInfo = info
+    }
+
+    private var reqBtn: Button? = null
+    private var reqInfo: TextView? = null
+
+    /** Odpowiedz rodzica na prosbe o czas: pokazana w oknie blokady (aplikacji lub calego telefonu). Zwraca true, gdy okno blokady jest widoczne. */
+    fun requestAnswered(text: String): Boolean {
+        val i = reqInfo ?: return false
+        if (overlay == null && fullView == null) return false
+        i.text = "✉ $text"; i.visibility = View.VISIBLE
+        Prefs(this).lastReq = 0L; reqBtn?.text = "Poproś ponownie"
+        AppLog.i(this, "acc", "odpowiedz rodzica na prosbe pokazana w oknie blokady")
+        return true
     }
 
     private fun showOverlay(msg: String, pkg: String, reason: String = "blocked") {
@@ -170,7 +187,7 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun hideOverlay() {
         val v = overlay ?: return
-        overlay = null
+        overlay = null; if (fullView == null) { reqBtn = null; reqInfo = null }
         try { (getSystemService(WINDOW_SERVICE) as WindowManager).removeView(v) } catch (_: Exception) { }
     }
 
