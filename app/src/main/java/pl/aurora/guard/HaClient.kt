@@ -126,7 +126,7 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
 
     private val ents = HashMap<String, Pair<String, JSONObject>>()
     private fun watched(): List<String> = listOf(prefs.lockEntity, prefs.fullEntity, prefs.rulesEntity, prefs.todoEntity, prefs.allowTodo, prefs.locateEntity, prefs.ringEntity,
-        prefs.setLocEntity, prefs.setAwayEntity, prefs.setHomeEntity, prefs.setMsgEntity, prefs.setFullMsgEntity, prefs.bonusEntity, prefs.kidMsgEntity, prefs.setSleepEntity, prefs.setSleepFromEntity, prefs.setSleepToEntity)
+        prefs.setLocEntity, prefs.setAwayEntity, prefs.setHomeEntity, prefs.setMsgEntity, prefs.setFullMsgEntity, prefs.bonusEntity, prefs.kidMsgEntity, prefs.reqEntity, prefs.setSleepEntity, prefs.setSleepFromEntity, prefs.setSleepToEntity)
 
     /** Zmiana (lub stan poczatkowy) obserwowanej encji. Przyciski (znajdz telefon / lokalizacja) reaguja tylko na nowe nacisniecia. */
     private fun onEnt(w: WebSocket, id: String, st: String, at: JSONObject, initial: Boolean) {
@@ -138,6 +138,7 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
             prefs.rulesEntity -> rules(at)
             prefs.locateEntity -> if (!initial) reportLocation("zadanie")
             prefs.ringEntity -> if (!initial) Alarm.toggle(ctx)
+            prefs.reqEntity -> if (!initial && st.isBlank()) { AppLog.i(ctx, "ha", "prosba o czas zamknieta przez rodzica"); main.post { GuardAccessibilityService.instance?.requestAnswered("Rodzic odpowiedział na Twoją prośbę.", true) } }
             prefs.todoEntity -> if (!initial) requestTodo(w)
             prefs.allowTodo -> if (!initial) send(w, JSONObject().put("id", 4).put("type", "todo/item/list").put("entity_id", prefs.allowTodo))
         }
@@ -169,6 +170,8 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
             prefs.kidMsgEntity -> {
                 val ts = st.substringBefore("|"); val txt = st.substringAfter("|", "").trim()
                 val age = System.currentTimeMillis() / 1000 - (ts.toLongOrNull() ?: 0L)
+                val show = txt.isNotBlank() && ts != prefs.lastMsgStamp && age in 0..900
+                AppLog.i(ctx, "ha", "wiadomosc od rodzica: wiek ${age}s, \"${txt.take(40)}\" -> " + (if (show) "pokazuje" else if (txt.isBlank()) "pusta" else if (ts == prefs.lastMsgStamp) "juz pokazana" else "za stara/zegar (wiek ${age}s)"))
                 if (txt.isNotBlank() && ts != prefs.lastMsgStamp) { prefs.lastMsgStamp = ts; if (age in 0..900) Notifier.parentMessage(ctx, txt) }
             }
             prefs.setMsgEntity -> prefs.message = st
@@ -260,13 +263,13 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
         if (prefs.webhook.isNotBlank()) {
             hook(JSONObject().put("type", "status").put("state", if (acc) "ok" else "brak_dostepnosci").put("accessibility", acc).put("locked", prefs.locked).put("full_locked", prefs.fullLocked)
                 .put("blocked_count", prefs.blocked.size).put("device_owner", Policy.isDeviceOwner(ctx)).put("battery", bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY))
-                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.2").put("sleep_until", sleepUntil))
+                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.3").put("sleep_until", sleepUntil))
             return
         }
         post("/api/states/sensor.aurora_guard_${prefs.deviceId}_status", JSONObject().put("state", if (acc) "ok" else "brak_dostepnosci")
             .put("attributes", JSONObject().put("accessibility", acc).put("locked", prefs.locked).put("full_locked", prefs.fullLocked).put("blocked_count", prefs.blocked.size)
                 .put("device_owner", Policy.isDeviceOwner(ctx)).put("battery", bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY))
-                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.2").put("sleep_until", sleepUntil)
+                .put("last_seen", iso).put("model", Build.MODEL).put("android", Build.VERSION.RELEASE).put("version", "2.7.3").put("sleep_until", sleepUntil)
                 .put("friendly_name", "Aurora Guard – status (${prefs.deviceId})").put("icon", "mdi:shield-lock-outline")))
     }
 }

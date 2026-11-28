@@ -147,9 +147,10 @@ class GuardAccessibilityService : AccessibilityService() {
     private var reqInfo: TextView? = null
 
     /** Odpowiedz rodzica na prosbe o czas: pokazana w oknie blokady (aplikacji lub calego telefonu). Zwraca true, gdy okno blokady jest widoczne. */
-    fun requestAnswered(text: String): Boolean {
+    fun requestAnswered(text: String, soft: Boolean = false): Boolean {
         val i = reqInfo ?: return false
         if (overlay == null && fullView == null) return false
+        if (soft && i.visibility == View.VISIBLE) return true   // szczegolowa odpowiedz juz jest
         i.text = "✉ $text"; i.visibility = View.VISIBLE
         Prefs(this).lastReq = 0L; reqBtn?.text = "Poproś ponownie"
         AppLog.i(this, "acc", "odpowiedz rodzica na prosbe pokazana w oknie blokady")

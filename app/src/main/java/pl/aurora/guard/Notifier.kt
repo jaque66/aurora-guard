@@ -17,7 +17,9 @@ object Notifier {
             .setStyle(Notification.BigTextStyle().bigText(text)).setAutoCancel(true).build())
         Handler(Looper.getMainLooper()).post {
             val s = GuardAccessibilityService.instance
-            if (s != null && !s.requestAnswered(text)) s.showNote("💬", "Wiadomość od rodzica", text)   // przy oknie blokady odpowiedz trafia do niego, nie do osobnej nakladki
+            val inLock = s?.requestAnswered(text) == true
+            AppLog.i(ctx, "msg", "wiadomosc od rodzica: w oknie blokady=$inLock, usluga dostepnosci=${s != null}")
+            if (s != null && !inLock) s.showNote("💬", "Wiadomość od rodzica", text)   // przy oknie blokady odpowiedz trafia do niego, nie do osobnej nakladki
         }
     }
 }

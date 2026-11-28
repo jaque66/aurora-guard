@@ -156,6 +156,7 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putBoolean("permUsageOk", v).apply()
     val bonusEntity: String get() = "input_number.guard_bonus_$deviceId"
     val kidMsgEntity: String get() = "input_text.guard_wiadomosc_$deviceId"
+    val reqEntity: String get() = "input_text.guard_prosba_$deviceId"   /* prosba o czas: HA czysci ja po odpowiedzi rodzica */
     val ringEntity: String get() = "input_button.guard_dzwon_$deviceId"
     /** Przycisk w HA (input_button) - jego nacisniecie w Pulse prosi telefon o aktualna pozycje. */
     val locateEntity: String get() = "input_button.lokalizacja_telefon_$deviceId"

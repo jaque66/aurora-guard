@@ -2,6 +2,16 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.7.3 – 2026-11-28
+
+**PL**
+- Prośba o czas: gdy rodzic ją zamknie (odmowa, dodanie czasu, odblokowanie), okno blokady pokazuje to od razu, nawet jeśli sama wiadomość nie dotrze, i można poprosić ponownie.
+- Logi: wpisy o odebranych wiadomościach od rodzica i o zamknięciu prośby (pomaga znaleźć przyczynę, gdy odpowiedź się nie pojawia).
+
+**EN**
+- Request for time: when the parent closes it (refusal, extra time, unlock) the lock window shows that at once, even if the message itself does not arrive, and the child can ask again.
+- Logs: entries for received parent messages and for a closed request (helps find the cause when the answer does not appear).
+
 ## 2.7.2 – 2026-11-28
 
 **PL**
