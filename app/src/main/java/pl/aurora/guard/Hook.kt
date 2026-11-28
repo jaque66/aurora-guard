@@ -18,8 +18,9 @@ object Hook {
             var ok = false
             if (p.webhook.isNotBlank() && p.url.isNotBlank()) try {
                 val req = Request.Builder().url(p.activeUrl() + "/api/webhook/" + p.webhook).post(body.toString().toRequestBody("application/json".toMediaType())).build()
-                http.newCall(req).execute().use { ok = it.isSuccessful }
-            } catch (_: Exception) { }
+                http.newCall(req).execute().use { ok = it.isSuccessful; AppLog.i(ctx, "hook", "webhook ${body.optString("type")}: HTTP ${it.code}") }
+            } catch (e: Exception) { AppLog.w(ctx, "hook", "webhook ${body.optString("type")} nie wyszedl: ${e.javaClass.simpleName} ${e.message ?: ""}".take(160)) }
+            else AppLog.w(ctx, "hook", "webhook ${body.optString("type")} pominiety: brak webhooka lub adresu w ustawieniach")
             cb?.invoke(ok)
         }.start()
     }

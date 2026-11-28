@@ -2,6 +2,14 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.7.5 – 2026-11-28
+
+**PL**
+- Logi: wpisy o wysyłaniu próśb o czas (wysłano / wstrzymano przez 3-minutowy odstęp / błąd połączenia z kodem HTTP) – pomagają ustalić, dlaczego prośba nie dotarła.
+
+**EN**
+- Logs: entries for sending requests for time (sent / held back by the 3-minute interval / connection error with the HTTP code) – help find out why a request did not arrive.
+
 ## 2.7.4 – 2026-11-28
 
 **PL**

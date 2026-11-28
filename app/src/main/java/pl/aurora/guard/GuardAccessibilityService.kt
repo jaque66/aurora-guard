@@ -132,7 +132,8 @@ class GuardAccessibilityService : AccessibilityService() {
         var btn: Button? = null
         btn = Ui.secondary(this, "Poproś o więcej czasu") {
             val b = btn ?: return@secondary
-            if (System.currentTimeMillis() - prefs.lastReq < 180_000L) { b.text = "Prośba już wysłana"; return@secondary }
+            if (System.currentTimeMillis() - prefs.lastReq < 180_000L) { AppLog.i(this, "acc", "prosba o czas wstrzymana: poprzednia sprzed ${(System.currentTimeMillis() - prefs.lastReq) / 1000}s"); b.text = "Prośba już wysłana"; return@secondary }
+            AppLog.i(this, "acc", "prosba o czas: wysylam ($reason, $pkg)")
             prefs.lastReq = System.currentTimeMillis(); b.text = "Wysyłam…"; reqInfo?.let { it.text = ""; it.visibility = View.GONE }   // nowa prosba = czysta odpowiedz
             Hook.request(this, name, pkg, reason) { ok -> b.post { b.text = if (ok) "Wysłano prośbę ✔" else "Nie udało się wysłać" } }
         }
