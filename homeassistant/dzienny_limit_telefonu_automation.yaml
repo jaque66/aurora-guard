@@ -1,0 +1,55 @@
+# Aurora Guard: dzienny limit telefonu. Zamien CHILD na identyfikator telefonu (np. ola) w calym pliku i wklej do automations.yaml.
+# Wymaga: input_number.guard_limit_telefonu_CHILD (min 0, max 720, step 15), input_boolean.guard_limit_blok_CHILD, input_number.guard_bonus_CHILD,
+# input_boolean.blokada_telefon_CHILD_caly i sensor.aurora_guard_CHILD_usage (czas uzycia dzis w minutach).
+- id: aurora_guard_limit_telefonu_CHILD
+  alias: 'Aurora Guard: dzienny limit telefonu CHILD'
+  description: Po przekroczeniu dziennego limitu (input_number.guard_limit_telefonu_CHILD, 0 = wylaczony; z bonusem) blokuje caly telefon do polnocy albo do zwiekszenia limitu/bonusu.
+  triggers:
+  - trigger: template
+    id: over
+    value_template: >-
+      {{ states('input_number.guard_limit_telefonu_CHILD') | float(0) > 0 and states('sensor.aurora_guard_CHILD_usage') | float(0) >= states('input_number.guard_limit_telefonu_CHILD') | float(0) + states('input_number.guard_bonus_CHILD') | float(0) }}
+  - trigger: template
+    id: under
+    value_template: >-
+      {{ not (states('input_number.guard_limit_telefonu_CHILD') | float(0) > 0 and states('sensor.aurora_guard_CHILD_usage') | float(0) >= states('input_number.guard_limit_telefonu_CHILD') | float(0) + states('input_number.guard_bonus_CHILD') | float(0)) }}
+  - trigger: time
+    id: midnight
+    at: '00:00:10'
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: over
+      - condition: state
+        entity_id: input_boolean.guard_limit_blok_CHILD
+        state: 'off'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id:
+          - input_boolean.blokada_telefon_CHILD_caly
+          - input_boolean.guard_limit_blok_CHILD
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.guard_wiadomosc_CHILD
+        data:
+          value: '{{ (now().timestamp() | int) }}|Dzienny limit czasu na telefonie się skończył. Możesz poprosić rodzica o więcej czasu.'
+    - conditions:
+      - condition: trigger
+        id:
+        - under
+        - midnight
+      - condition: state
+        entity_id: input_boolean.guard_limit_blok_CHILD
+        state: 'on'
+      - condition: template
+        value_template: '{{ states(''sensor.aurora_guard_CHILD_usage'') not in [''unavailable'', ''unknown''] }}'
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id:
+          - input_boolean.blokada_telefon_CHILD_caly
+          - input_boolean.guard_limit_blok_CHILD
+  mode: queued
+  max: 5
