@@ -121,4 +121,4 @@ class MainActivity : Activity() {
     }
 }
 
-object BuildConfigVersion { const val NAME = "2.9.2" }
+object BuildConfigVersion { val NAME: String = BuildConfig.VERSION_NAME }   /* numer wersji bierzemy z build.gradle (wczesniej byl wpisany recznie i nie rosl) */

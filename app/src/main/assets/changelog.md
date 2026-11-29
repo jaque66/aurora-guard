@@ -2,6 +2,14 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.11.1 – 2026-11-29
+
+**PL**
+- Naprawa: aplikacja pokazywała zawsze wersję 2.9.2 (numer był wpisany w kodzie na stałe), przez co ekran Aktualizacje ciągle proponował „nową” wersję, a Home Assistant dostawał stary numer. Teraz numer wersji pochodzi z budowania aplikacji.
+
+**EN**
+- Fix: the app always showed version 2.9.2 (the number was hard-coded), so the Updates screen kept offering a “new” version and Home Assistant received the old number. The version now comes from the build.
+
 ## 2.11.0 – 2026-11-29
 
 **PL**
