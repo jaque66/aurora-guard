@@ -107,7 +107,9 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
                             if (mins != null && mins > 0) lim.add(q[0].trim() + "|" + mins) else set.add(q[0].trim())
                         }
                         prefs.limits = lim
+                        val oldBlocked = prefs.blocked; val firstSync = prefs.lastSync == 0L
                         prefs.blocked = set; prefs.lastSync = System.currentTimeMillis(); onRules()
+                        if (!firstSync) notifyBlocked(oldBlocked, set)
                     }
                 }
             }
@@ -147,11 +149,23 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
 
     private fun requestTodo(w: WebSocket) = send(w, JSONObject().put("id", 3).put("type", "todo/item/list").put("entity_id", prefs.todoEntity))
 
+    /** Nowe pozycje na liscie blokowanych (przy wlaczonej blokadzie): powiadomienie dla dziecka z nazwami aplikacji. */
+    private fun notifyBlocked(old: Set<String>, now: Set<String>) {
+        try {
+            if (!prefs.locked) return
+            val pm = ctx.packageManager
+            val labels = (now - old).filter { !prefs.unlockedNow(it) }.mapNotNull { pkg ->
+                try { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() } catch (_: Exception) { null }   // aplikacji nie ma na telefonie - pomijamy
+            }.sorted()
+            if (labels.isNotEmpty()) Notifier.appsBlocked(ctx, labels)
+        } catch (_: Throwable) { }
+    }
+
     /** Reguly z czujnika (atrybuty: blocked - pakiety do blokowania, allowed - dozwolone przy blokadzie telefonu). */
     private fun rules(a: JSONObject?) {
         if (a == null) return
         val b = a.optJSONArray("blocked"); val al = a.optJSONArray("allowed")
-        if (b != null) { val s = HashSet<String>(); for (i in 0 until b.length()) s.add(b.optString(i).trim()); prefs.blocked = s }
+        if (b != null) { val s = HashSet<String>(); for (i in 0 until b.length()) s.add(b.optString(i).trim()); val old = prefs.blocked; val first = prefs.lastSync == 0L; prefs.blocked = s; if (!first) notifyBlocked(old, s) }
         if (al != null) { val s = HashSet<String>(); for (i in 0 until al.length()) s.add(al.optString(i).trim()); prefs.allowed = s }
         val lm = a.optJSONArray("limits"); if (lm != null) { val s = HashSet<String>(); for (i in 0 until lm.length()) s.add(lm.optString(i).trim()); prefs.limits = s }
         prefs.lastSync = System.currentTimeMillis(); onRules()

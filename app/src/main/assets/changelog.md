@@ -2,6 +2,14 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.11.0 – 2026-11-29
+
+**PL**
+- Powiadomienie dla dziecka, gdy rodzic zablokuje aplikację: po dodaniu aplikacji do listy blokowanych (przy włączonej blokadzie) telefon pokazuje powiadomienie „Rodzic zablokował aplikację: …” z nazwami aplikacji. Nie dotyczy aplikacji, których nie ma na telefonie, ani pierwszej synchronizacji po instalacji.
+
+**EN**
+- Notification for the child when a parent blocks an app: after an app is added to the blocked list (while blocking is on) the phone shows “Parent blocked the app: …” with the app names. It skips apps not installed on the phone and the first sync after installation.
+
 ## 2.10.0 – 2026-11-29
 
 **PL**
