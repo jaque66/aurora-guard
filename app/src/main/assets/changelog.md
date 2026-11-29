@@ -2,6 +2,14 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.10.0 – 2026-11-29
+
+**PL**
+- Nowy styl **Material You**: w Ustawieniach → Wygląd włączasz kolory z systemu Android 12+ (pobierane z tapety) oraz jasny lub ciemny motyw zgodnie z ustawieniem telefonu. Dotyczy aplikacji, okien blokady i okna PIN-u. Na starszych Androidach używana jest bazowa paleta Material 3. Domyślnie zostaje dotychczasowy ciemny styl Aurora.
+
+**EN**
+- New **Material You** style: in Settings → Appearance you can enable the colours of Android 12+ (taken from the wallpaper) and a light or dark theme following the phone setting. It applies to the app, the lock screens and the PIN dialog. Older Android versions use the baseline Material 3 palette. The existing dark Aurora style stays the default.
+
 ## 2.9.2 – 2026-11-28
 
 **PL**

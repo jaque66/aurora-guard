@@ -27,10 +27,10 @@ class MainActivity : Activity() {
     private lateinit var permCard: LinearLayout
 
     override fun onCreate(b: Bundle?) {
+        Ui.theme(this)
         super.onCreate(b)
         prefs = Prefs(this)
-        window.statusBarColor = android.graphics.Color.parseColor("#060A18")
-        window.navigationBarColor = android.graphics.Color.parseColor("#0A1230")
+        Ui.applyWindow(this)
         if (prefs.pin.isNotEmpty()) askPin() else build()
     }
 

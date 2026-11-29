@@ -181,6 +181,10 @@ class Prefs(ctx: Context) {
     var autoUpdate: Boolean
         get() = p.getBoolean("autoUpdate", true)
         set(v) = p.edit().putBoolean("autoUpdate", v).apply()
+    /** Styl Material You (kolory z systemu Android 12+, jasny/ciemny wg systemu) zamiast domyslnego stylu Aurora. */
+    var materialYou: Boolean
+        get() = p.getBoolean("materialYou", false)
+        set(v) = p.edit().putBoolean("materialYou", v).apply()
     var lastUpdateCheck: Long
         get() = p.getLong("lastUpdateCheck", 0L)
         set(v) = p.edit().putLong("lastUpdateCheck", v).apply()

@@ -27,10 +27,10 @@ class SettingsActivity : Activity() {
     private val fields = LinkedHashMap<String, EditText>()
 
     override fun onCreate(b: Bundle?) {
+        Ui.theme(this)
         super.onCreate(b)
         prefs = Prefs(this)
-        window.statusBarColor = android.graphics.Color.parseColor("#060A18")
-        window.navigationBarColor = android.graphics.Color.parseColor("#0A1230")
+        Ui.applyWindow(this)
         build()
     }
 
@@ -47,6 +47,17 @@ class SettingsActivity : Activity() {
             addView(TextView(this@SettingsActivity).apply { text = "‹"; textSize = 34f; setTextColor(Ui.INK); setPadding(0, 0, Ui.dp(this@SettingsActivity, 14), Ui.dp(this@SettingsActivity, 4)); setOnClickListener { finish() } })
             addView(TextView(this@SettingsActivity).apply { text = "Ustawienia"; textSize = 26f; setTextColor(Ui.INK); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL) })
         })
+
+        root.addView(Ui.section(this, "Wygląd"))
+        val styleCard = Ui.card(this)
+        val mySw = android.widget.Switch(this).apply { text = "Styl Material You"; setTextColor(Ui.INK); textSize = 15f; isChecked = prefs.materialYou }
+        styleCard.addView(mySw)
+        styleCard.addView(TextView(this).apply {
+            text = "Kolory z systemu Android 12+ (tapeta), jasny lub ciemny motyw zgodnie z ustawieniem telefonu. Wyłączone: domyślny ciemny styl Aurora."
+            textSize = 12f; setTextColor(Ui.INK2); setPadding(0, Ui.dp(this@SettingsActivity, 8), 0, 0)
+        })
+        mySw.setOnCheckedChangeListener { _, on -> if (on != prefs.materialYou) { prefs.materialYou = on; recreate() } }
+        root.addView(styleCard)
 
         root.addView(Ui.section(this, "Ikona aplikacji"))
         val icoCard = Ui.card(this)

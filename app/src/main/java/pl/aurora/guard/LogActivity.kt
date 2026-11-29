@@ -18,9 +18,9 @@ class LogActivity : Activity() {
     private lateinit var sv: ScrollView
 
     override fun onCreate(b: Bundle?) {
+        Ui.theme(this)
         super.onCreate(b)
-        window.statusBarColor = android.graphics.Color.parseColor("#060A18")
-        window.navigationBarColor = android.graphics.Color.parseColor("#0A1230")
+        Ui.applyWindow(this)
         val p = Ui.dp(this, 16)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(p, Ui.dp(this@LogActivity, 28), p, p); background = Ui.background() }
         root.addView(LinearLayout(this).apply {

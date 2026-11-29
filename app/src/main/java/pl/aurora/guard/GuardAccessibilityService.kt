@@ -43,6 +43,7 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun showFull(prefs: Prefs) {
         if (fullView != null) return
+        Ui.load(this)
         val d = resources.displayMetrics.density
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding((28 * d).toInt(), (40 * d).toInt(), (28 * d).toInt(), (40 * d).toInt())
@@ -129,6 +130,7 @@ class GuardAccessibilityService : AccessibilityService() {
     /** Okno z wiadomoscia (np. od rodzica) - zamykane przyciskiem OK. */
     fun showNote(emoji: String, title: String, msg: String) {
         hideOverlay()
+        Ui.load(this)
         val d = resources.displayMetrics.density
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding((32 * d).toInt(), (32 * d).toInt(), (32 * d).toInt(), (32 * d).toInt()); background = Ui.background() }
         col.addView(TextView(this).apply { text = emoji; textSize = 44f; gravity = Gravity.CENTER })
@@ -176,6 +178,7 @@ class GuardAccessibilityService : AccessibilityService() {
         val now = System.currentTimeMillis()
         if (overlay != null || now - lastShown < 1500) return
         lastShown = now
+        Ui.load(this)
         val label = try { packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString() } catch (_: Exception) { pkg }
         val d = resources.displayMetrics.density
         val col = LinearLayout(this).apply {

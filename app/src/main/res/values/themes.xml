@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Styl Material You: na Androidzie 10+ (values-v29) motyw jasny/ciemny wg systemu, wczesniej to samo co motyw domyslny. -->
+    <style name="GuardMaterial" parent="@android:style/Theme.DeviceDefault.NoActionBar" />
+</resources>
