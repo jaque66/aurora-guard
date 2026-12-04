@@ -1,5 +1,7 @@
 # Aurora Guard
 
+![status](https://img.shields.io/badge/status-beta-orange) ![platform](https://img.shields.io/badge/platform-Android-3DDC84) ![version](https://img.shields.io/github/v/release/jaque66/aurora-guard?label=version&color=0078b8)
+
 **▶ Demo online / Live demo: https://jaque66.github.io/aurora-demo/**
 
 🇵🇱 [Polski](#polski) · 🇬🇧 [English](#english) · [Changelog](CHANGELOG.md) · Licencja / License: MIT
