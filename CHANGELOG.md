@@ -2,6 +2,14 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.11.2 – 2026-12-05
+
+**PL**
+- Naprawa: czas użycia „dziś” zawierał wczorajsze granie (np. rano 63 min w grze, choć telefon nie był używany). System Android sumował całe dzienne okresy nachodzące na dzisiejszy dzień. Teraz czas jest liczony z rzeczywistych wejść i wyjść z aplikacji, przycięty do danego dnia. To samo dotyczy historii dni.
+
+**EN**
+- Fix: today's usage time included yesterday's play (e.g. 63 min of a game in the morning although the phone was not used). Android summed whole daily buckets overlapping today. Time is now counted from the actual app open/close events, clipped to the day; the day history is fixed the same way.
+
 ## 2.11.1 – 2026-11-29
 
 **PL**
