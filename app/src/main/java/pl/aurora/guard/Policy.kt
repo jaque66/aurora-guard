@@ -6,10 +6,11 @@ import android.content.Context
 
 /** Egzekwowanie blokady: nakladka z uslugi dostepnosci (zawsze) oraz zawieszanie pakietow, gdy aplikacja jest Device Ownerem. */
 object Policy {
-    fun shouldBlock(prefs: Prefs, pkg: String): Boolean = prefs.locked && pkg in prefs.blocked && !prefs.unlockedNow(pkg)   // czasowe odblokowanie od rodzica wygrywa z reczna blokada
+    fun shouldBlock(prefs: Prefs, pkg: String): Boolean = ((prefs.locked && pkg in prefs.blocked) || prefs.dayOff(pkg)) && !prefs.unlockedNow(pkg)   // czasowe odblokowanie od rodzica wygrywa z reczna blokada i z harmonogramem
 
     /** Limit czasu dla aplikacji (dzienny + bonus od rodzica) wyczerpany? */
     fun limitLeft(ctx: Context, prefs: Prefs, pkg: String): Int? {
+        if (prefs.dayOff(pkg)) return null   // dzien bez dostepu obsluguje shouldBlock (bonus go nie odblokowuje)
         val lim = prefs.limitFor(pkg) ?: return null
         return lim + prefs.bonusMin - Usage.minutesToday(ctx, pkg)
     }

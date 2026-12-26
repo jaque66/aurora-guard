@@ -86,10 +86,10 @@ class GuardAccessibilityService : AccessibilityService() {
         hideFull()
         if (Policy.shouldBlock(prefs, pkg)) {
             performGlobalAction(GLOBAL_ACTION_HOME)
-            showOverlay(prefs.message, pkg, "blocked")
+            showOverlay(blockMsg(prefs, pkg), pkg, "blocked")
             return
         }
-        if (prefs.limitFor(pkg) != null) checkLimit(pkg)
+        if (prefs.limitFor(pkg) != null || prefs.hasPlan(pkg)) checkLimit(pkg)
     }
 
     private val limitTick = object : Runnable { override fun run() { checkLimit(current) } }
@@ -99,7 +99,7 @@ class GuardAccessibilityService : AccessibilityService() {
     private val recheckTick = Runnable {
         val prefs = Prefs(this)
         Policy.apply(this)
-        if (Policy.shouldBlock(prefs, current)) { performGlobalAction(GLOBAL_ACTION_HOME); showOverlay(prefs.message, current, "blocked") }
+        if (Policy.shouldBlock(prefs, current)) { performGlobalAction(GLOBAL_ACTION_HOME); showOverlay(blockMsg(prefs, current), current, "blocked") }
         scheduleRecheck()
     }
     fun scheduleRecheck() {
@@ -112,8 +112,10 @@ class GuardAccessibilityService : AccessibilityService() {
     private fun checkLimit(pkg: String) {
         val handler = android.os.Handler(mainLooper); handler.removeCallbacks(limitTick)
         val prefs = Prefs(this)
-        if (pkg != current || prefs.limitFor(pkg) == null) return
-        val left = Policy.limitLeft(this, prefs, pkg) ?: return
+        if (pkg != current || (prefs.limitFor(pkg) == null && !prefs.hasPlan(pkg))) return
+        if (Policy.shouldBlock(prefs, pkg)) { performGlobalAction(GLOBAL_ACTION_HOME); showOverlay(blockMsg(prefs, pkg), pkg, "blocked"); return }   // np. o polnocy zaczal sie dzien bez dostepu
+        val left = Policy.limitLeft(this, prefs, pkg)
+        if (left == null) { handler.postDelayed(limitTick, 30_000L); return }   // dzis bez limitu: sprawdzamy dalej, bo moze zmienic sie dzien
         if (left <= 0) {
             performGlobalAction(GLOBAL_ACTION_HOME)
             showOverlay("Dzienny limit czasu w tej aplikacji się skończył. Możesz poprosić rodzica o więcej czasu.", pkg, "limit")
@@ -126,6 +128,11 @@ class GuardAccessibilityService : AccessibilityService() {
         handler.postDelayed(limitTick, 30_000L)
     }
     private var lastWarn = 0L
+
+    private fun blockMsg(prefs: Prefs, pkg: String): String {
+        if ((prefs.locked && pkg in prefs.blocked) || !prefs.dayOff(pkg)) return prefs.message
+        val n = prefs.nextDay(pkg); return "Dziś ta aplikacja jest niedostępna." + if (n != null) " Znów będzie dostępna $n." else ""
+    }
 
     /** Okno z wiadomoscia (np. od rodzica) - zamykane przyciskiem OK. */
     fun showNote(emoji: String, title: String, msg: String) {

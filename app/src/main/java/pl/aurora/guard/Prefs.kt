@@ -135,7 +135,24 @@ class Prefs(ctx: Context) {
     var limits: Set<String>
         get() = p.getStringSet("limits", emptySet()) ?: emptySet()
         set(v) = p.edit().putStringSet("limits", v).apply()
-    fun limitFor(pkg: String): Int? = limits.firstOrNull { it.substringBefore("|") == pkg }?.substringAfter("|")?.toIntOrNull()
+    /** Harmonogram tygodnia: "pakiet|pn,wt,sr,cz,pt,so,nd" - minuty na dany dzien, 0 = niedostepna, "-" = bez limitu. */
+    var week: Set<String>
+        get() = p.getStringSet("week", emptySet()) ?: emptySet()
+        set(v) = p.edit().putStringSet("week", v).apply()
+    private fun plan(pkg: String): List<String>? = week.firstOrNull { it.substringBefore("|") == pkg }?.substringAfter("|")?.split(",")?.map { it.trim() }?.takeIf { it.size == 7 }
+    private fun today(): Int = (java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7   // 0 = poniedzialek
+    fun hasPlan(pkg: String): Boolean = plan(pkg) != null
+    /** Harmonogram: dzis aplikacja jest niedostepna. */
+    fun dayOff(pkg: String): Boolean = plan(pkg)?.get(today()) == "0"
+    /** Kiedy aplikacja bedzie znow dostepna wg harmonogramu ("jutro", "w sobote") albo null. */
+    fun nextDay(pkg: String): String? {
+        val w = plan(pkg) ?: return null; val t = today()
+        val n = (1..6).firstOrNull { w[(t + it) % 7] != "0" } ?: return null
+        return if (n == 1) "jutro" else listOf("w poniedziałek", "we wtorek", "w środę", "w czwartek", "w piątek", "w sobotę", "w niedzielę")[(t + n) % 7]
+    }
+    /** Limit na dzis: z harmonogramu tygodnia (gdy jest), w przeciwnym razie staly. */
+    fun limitFor(pkg: String): Int? { val w = plan(pkg); return if (w != null) w[today()].toIntOrNull() else fixedLimit(pkg) }
+    private fun fixedLimit(pkg: String): Int? = limits.firstOrNull { it.substringBefore("|") == pkg }?.substringAfter("|")?.toIntOrNull()
     var bonusMin: Int
         get() = p.getInt("bonusMin", 0)
         set(v) = p.edit().putInt("bonusMin", v.coerceIn(0, 600)).apply()

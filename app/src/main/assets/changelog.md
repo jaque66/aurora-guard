@@ -2,6 +2,22 @@
 
 Wersjonowanie / Versioning: 1.0 → 1.1 → 1.2 … (każda poprawka podbija wersję o 0.1; większa zmiana tylko na wyraźne polecenie właściciela / each fix bumps the version by 0.1; bigger jumps only when the owner decides).
 
+## 2.12.0 – 2026-12-26
+
+**PL**
+- Harmonogram aplikacji: każda aplikacja może mieć osobny limit na każdy dzień tygodnia – liczbę minut, brak limitu albo „niedostępna”. W dniu bez dostępu okno blokady mówi, kiedy aplikacja znów będzie dostępna; bonusowe minuty jej nie odblokowują, ale rodzic może odblokować ją na 15 lub 30 min. Dotychczasowe stałe limity działają bez zmian. Wymaga nowego szablonu z katalogu `homeassistant` (atrybut `week`).
+
+**EN**
+- App schedule: each app can have a separate limit for every day of the week – minutes, no limit or “not available”. On a day without access the lock window says when the app will be available again; bonus minutes do not unlock it, but a parent can unlock it for 15 or 30 min. Existing fixed limits work as before. Requires the new template from the `homeassistant` folder (the `week` attribute).
+
+## 2.11.2 – 2026-12-05
+
+**PL**
+- Naprawa: czas użycia „dziś” zawierał wczorajsze granie (np. rano 63 min w grze, choć telefon nie był używany). System Android sumował całe dzienne okresy nachodzące na dzisiejszy dzień. Teraz czas jest liczony z rzeczywistych wejść i wyjść z aplikacji, przycięty do danego dnia. To samo dotyczy historii dni.
+
+**EN**
+- Fix: today's usage time included yesterday's play (e.g. 63 min of a game in the morning although the phone was not used). Android summed whole daily buckets overlapping today. Time is now counted from the actual app open/close events, clipped to the day; the day history is fixed the same way.
+
 ## 2.11.1 – 2026-11-29
 
 **PL**

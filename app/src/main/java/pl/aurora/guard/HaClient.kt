@@ -98,15 +98,16 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
                     }
                     3 -> {
                         val items = m.optJSONObject("result")?.optJSONArray("items") ?: return
-                        val set = HashSet<String>(); val lim = HashSet<String>()
+                        val set = HashSet<String>(); val lim = HashSet<String>(); val wk = HashSet<String>()
                         for (i in 0 until items.length()) {
                             val it = items.getJSONObject(i)
                             if (it.optString("status") != "needs_action") continue
                             val q = it.optString("summary").split("|")
                             val mins = if (q.size >= 3) q[2].trim().toIntOrNull() else null
-                            if (mins != null && mins > 0) lim.add(q[0].trim() + "|" + mins) else set.add(q[0].trim())
+                            if (q.size >= 4 && q[3].split(",").size == 7) wk.add(q[0].trim() + "|" + q[3].replace(" ", ""))
+                            else if (mins != null && mins > 0) lim.add(q[0].trim() + "|" + mins) else set.add(q[0].trim())
                         }
-                        prefs.limits = lim
+                        prefs.limits = lim; prefs.week = wk
                         val oldBlocked = prefs.blocked; val firstSync = prefs.lastSync == 0L
                         prefs.blocked = set; prefs.lastSync = System.currentTimeMillis(); onRules()
                         if (!firstSync) notifyBlocked(oldBlocked, set)
@@ -168,6 +169,7 @@ class HaClient(private val ctx: Context, private val onRules: () -> Unit) {
         if (b != null) { val s = HashSet<String>(); for (i in 0 until b.length()) s.add(b.optString(i).trim()); val old = prefs.blocked; val first = prefs.lastSync == 0L; prefs.blocked = s; if (!first) notifyBlocked(old, s) }
         if (al != null) { val s = HashSet<String>(); for (i in 0 until al.length()) s.add(al.optString(i).trim()); prefs.allowed = s }
         val lm = a.optJSONArray("limits"); if (lm != null) { val s = HashSet<String>(); for (i in 0 until lm.length()) s.add(lm.optString(i).trim()); prefs.limits = s }
+        val wk = a.optJSONArray("week"); if (wk != null) { val s = HashSet<String>(); for (i in 0 until wk.length()) s.add(wk.optString(i).trim()); prefs.week = s }
         prefs.lastSync = System.currentTimeMillis(); onRules()
     }
 
